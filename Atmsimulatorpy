@@ -1,0 +1,41 @@
+
+check_balance = 10000
+
+while True:
+    print("\nWelcome to ATM Simulator")
+    print("1. Check Balance")
+    print("2. Deposit Balance")
+    print("3. Withdraw Balance")
+    print("4. Exit")
+
+    option = int(input("Enter your option: "))
+
+    if option == 1:
+        print("Your balance is:", check_balance)
+
+    elif option == 2:
+        deposit = int(input("Enter deposit amount: "))
+
+        if deposit > 0:
+            check_balance = check_balance + deposit
+            print("Your updated balance is:", check_balance)
+        else:
+            print("Please enter a positive amount.")
+
+    elif option == 3:
+        withdraw = int(input("Enter withdrawal amount: "))
+
+        if withdraw <= 0:
+            print("Please enter a positive amount.")
+        elif withdraw > check_balance:
+            print("Insufficient balance.")
+        else:
+            check_balance = check_balance - withdraw
+            print("Your updated balance is:", check_balance)
+
+    elif option == 4:
+        print("Thank you for using ATM Simulator!")
+        break
+
+    else:
+        print("Invalid option. Please try again.")
